@@ -6,7 +6,7 @@
 [![GitHub Last Commit](https://img.shields.io/github/last-commit/grafana/grafana-ansible-collection)](https://github.com/grafana/grafana-ansible-collection/tags)
 [![GitHub Contributors](https://img.shields.io/github/contributors/grafana/grafana-ansible-collection)](https://github.com/grafana/grafana-ansible-collection/tags)
 
-This collection (`grafana.grafana`) contains modules and roles to assist in automating the management of resources in **Grafana**, **OpenTelemetry Collector**, **Loki**, **Mimir**, and **Alloy** with Ansible.
+This collection (`grafana.grafana`) contains modules and roles to assist in automating the management of resources in **Grafana**, **OpenTelemetry Collector**, **Loki**, **Mimir**, **Alloy**, and **Tempo** with Ansible.
 
 -   [Ansible collection Documentation](https://docs.ansible.com/ansible/latest/collections/grafana/grafana/)
 -   [Grafana](https://grafana.com)
@@ -43,13 +43,14 @@ collections:
 
 ## Roles included in the collection
 
-This collection includes the following roles to help set up and manage Grafana, Alloy, OpenTelemetry Collector, Loki and Mimir:
+This collection includes the following roles to help set up and manage Grafana, Alloy, OpenTelemetry Collector, Loki, Mimir and Tempo:
 
 - **Grafana**: Installs and configures Grafana on your target hosts.
 - **Alloy**: The replacement for Grafana Agent and Promtail. Alloy can be used to collect traces, metrics, and logs.
 - **OpenTelemetry Collector**: Sets up and configures the OpenTelemetry Collector, enabling advanced observability features through data collection and transmission.
 - **Loki**: Deploy and manage Loki, the log aggregation system.
 - **Mimir**: Deploy and manage Mimir, the scalable long-term storage for Prometheus.
+- **Tempo**: Deploy and manage Tempo, the distributed tracing backend.
 
 ## Using this collection
 
