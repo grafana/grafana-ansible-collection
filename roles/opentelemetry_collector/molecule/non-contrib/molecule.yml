@@ -25,8 +25,8 @@ platforms:
     pre_build_image: true
     privileged: true
     command: /lib/systemd/systemd
-  - name: ubuntu-20.04
-    image: dokken/ubuntu-20.04
+  - name: ubuntu-26.04
+    image: dokken/ubuntu-26.04
     pre_build_image: true
     privileged: true
     command: /lib/systemd/systemd
