@@ -1,0 +1,43 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Collect service facts
+      ansible.builtin.service_facts:
+
+    - name: Assert tempo is running
+      ansible.builtin.assert:
+        that:
+          - "'tempo.service' in ansible_facts.services"
+          - ansible_facts.services['tempo.service'].state == 'running'
+        fail_msg: "tempo is not running"
+
+    # A crash-looping unit can be caught mid-restart in the running state,
+    # so ask Tempo itself rather than systemd.
+    - name: Query Tempo's readiness endpoint
+      ansible.builtin.uri:
+        url: http://127.0.0.1:3200/ready
+        return_content: true
+        status_code: [200]
+      register: tempo_ready
+      retries: 12
+      delay: 5
+      until: tempo_ready.status == 200
+
+    - name: Assert Tempo reports itself ready
+      ansible.builtin.assert:
+        that:
+          - tempo_ready.content | trim == 'ready'
+
+    - name: Read the rendered configuration
+      ansible.builtin.slurp:
+        src: /etc/tempo/config.yml
+      register: tempo_config
+
+    - name: Assert the configuration carries no key Tempo 3 removed
+      ansible.builtin.assert:
+        that:
+          - "'traces_storage' not in (tempo_config.content | b64decode)"
+          - "'local-blocks' not in (tempo_config.content | b64decode)"

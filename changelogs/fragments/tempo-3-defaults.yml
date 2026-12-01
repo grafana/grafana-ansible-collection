@@ -1,0 +1,11 @@
+---
+bugfixes:
+  - >-
+    tempo - the role's defaults start Tempo 3 again.
+    ``tempo_metrics_generator`` no longer sets ``traces_storage``, which Tempo 3.0 removed and rejects at startup.
+breaking_changes:
+  - >-
+    tempo - the default ``tempo_overrides`` no longer enables the ``local-blocks`` processor, and the default ``tempo_metrics_generator`` no longer sets ``traces_storage``.
+    Tempo 3.0 removed both.
+    If you pin ``tempo_version`` to 2.x and use TraceQL metrics, set both variables yourself.
+    Each variable replaces its default as a whole, so copy the default and add the key.
