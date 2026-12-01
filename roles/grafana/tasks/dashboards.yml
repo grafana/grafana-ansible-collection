@@ -231,8 +231,8 @@
       loop: "{{ __dashboards_present_list | difference(__dashboards_copied_list) }}"
       become: true
       when:
-        - __dashboards_present_list is defined and __dashboards_present_list
-        - __dashboards_copied_list is defined and __dashboards_copied_list
+        - __dashboards_present_list | length > 0
+        - __dashboards_copied_list | length > 0
         - grafana_provisioning_synced | bool
         - not ansible_check_mode
 
@@ -242,4 +242,6 @@
         state: absent
       loop: "{{ __folders_present_list | difference(__folders_copied_list) }}"
       become: true
-      when: grafana_provisioning_synced and not ansible_check_mode
+      when:
+        - grafana_provisioning_synced | bool
+        - not ansible_check_mode
