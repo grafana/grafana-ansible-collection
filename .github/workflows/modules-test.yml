@@ -7,6 +7,7 @@ on:
     branches:
       - "main"
   pull_request:
+  merge_group:
   schedule:
     - cron: "0 6 * * *"
 env:
@@ -53,6 +54,7 @@ jobs:
   integration:
     runs-on: ubuntu-latest
     name: Integration (Ⓐ${{ matrix.ansible }}-py${{ matrix.python }})
+    if: "${{ github.event_name != 'pull_request' || (github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id) }}"
     permissions:
       contents: read
       id-token: write
