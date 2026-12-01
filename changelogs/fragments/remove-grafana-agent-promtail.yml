@@ -1,0 +1,17 @@
+---
+breaking_changes:
+  - >-
+    grafana_agent - the role was removed, because Grafana archived the Agent. Use the alloy role instead.
+    The alloy role does not read the ``grafana_agent_*_config`` variables.
+    Unless ``grafana_agent_provisioned_config_file`` was set, the role converted its config to River on the host, so ``/etc/grafana-agent/config.yaml`` is not static YAML.
+    Convert the static config from your ``grafana_agent_*_config`` variables, or the file you provisioned, with ``alloy convert --source-format=static`` and pass the result to the alloy role.
+    The role had no uninstall, so stop and disable ``grafana-agent.service`` on each host before switching.
+    Then remove what the role left behind.
+    That is ``/etc/grafana-agent``, whose ``config.yaml`` and ``service.env`` can hold credentials, ``/opt/grafana-agent``, ``/usr/local/bin/grafana-agent``, ``/lib/systemd/system/grafana-agent.service``, ``/var/lib/grafana-agent`` and the ``grafana-agent`` user and group.
+  - >-
+    promtail - the role was removed, because Promtail reached end of life on 2026-03-02. Use the alloy role instead.
+    The alloy role does not read ``promtail_scrape_configs`` or ``promtail_clients``.
+    Convert an existing config with ``alloy convert --source-format=promtail`` and pass the result to the alloy role.
+    Before upgrading, run the promtail role from grafana.grafana 6.x with ``promtail_uninstall=true`` and the same ``promtail_scrape_configs`` as the install.
+    It stops the service and removes the package, the firewalld rule, the directories, the user and the group.
+    It removes ACLs only from the log paths in ``promtail_scrape_configs``, and skips them without an error when that list is empty.
