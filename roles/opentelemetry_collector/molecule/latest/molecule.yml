@@ -4,41 +4,34 @@ platforms:
     image: dokken/almalinux-9
     pre_build_image: true
     privileged: true
-    cgroup_parent: docker.slice
     command: /lib/systemd/systemd
   - name: centos-stream-9
     image: dokken/centos-stream-9
     pre_build_image: true
     privileged: true
-    cgroup_parent: docker.slice
     command: /lib/systemd/systemd
   - name: debian-11
     image: dokken/debian-11
     pre_build_image: true
     privileged: true
-    cgroup_parent: docker.slice
     command: /lib/systemd/systemd
   - name: fedora-36
     image: dokken/fedora-36
     pre_build_image: true
     privileged: true
-    cgroup_parent: docker.slice
     command: /lib/systemd/systemd
   - name: fedora-37
     image: dokken/fedora-37
     pre_build_image: true
     privileged: true
-    cgroup_parent: docker.slice
     command: /lib/systemd/systemd
-  - name: ubuntu-20.04
-    image: dokken/ubuntu-20.04
+  - name: ubuntu-26.04
+    image: dokken/ubuntu-26.04
     pre_build_image: true
     privileged: true
-    cgroup_parent: docker.slice
     command: /lib/systemd/systemd
   - name: ubuntu-22.04
     image: dokken/ubuntu-22.04
     pre_build_image: true
     privileged: true
-    cgroup_parent: docker.slice
     command: /lib/systemd/systemd

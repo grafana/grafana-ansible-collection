@@ -45,7 +45,7 @@ jobs:
           python-version: "3.x"
 
       - name: Install test dependencies.
-        run: pip3 install ansible molecule molecule-plugins[docker] docker pytest-testinfra
+        run: pip3 install -r molecule/requirements.txt
 
       - name: Run Molecule tests.
         run: molecule test -s ${{ matrix.scenario }}
