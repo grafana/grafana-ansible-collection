@@ -47,8 +47,6 @@ tempo_metrics_generator:
     remote_write:
       - url: http://prometheus:9090/api/v1/write
         send_exemplars: true
-  traces_storage:
-    path: "{{ tempo_working_path }}/generator/traces"
 
 tempo_storage:
   trace:
@@ -61,7 +59,7 @@ tempo_storage:
 tempo_overrides:
   defaults:
     metrics_generator:
-      processors: [service-graphs, span-metrics, local-blocks]  # enables metrics generator
+      processors: [service-graphs, span-metrics]  # enables metrics generator
       generate_native_histograms: both
 
 # Additional Config Variables for /etc/tempo/config.yml

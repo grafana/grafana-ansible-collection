@@ -18,3 +18,6 @@ provisioner:
   name: ansible
   playbooks:
     converge: converge.yml
+# .config/molecule/config.yml selects testinfra. Without this, verify.yml is skipped.
+verifier:
+  name: ansible
