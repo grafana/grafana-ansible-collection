@@ -1,0 +1,8 @@
+---
+bugfixes:
+  - >-
+    grafana - the local directory used to download ``grafana_dashboards`` to the
+    controller is no longer created with ``run_once``, so every host downloads
+    and provisions its own ``grafana_dashboards`` list. Previously all hosts
+    shared one directory and each host ended up with the union of the
+    dashboards configured for all hosts in the play.
